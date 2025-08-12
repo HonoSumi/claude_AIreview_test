@@ -20,4 +20,4 @@ jobs:
         with:
           comment-pr: true
           LLM-api-key: ${{ secrets.LLM_API_KEY }}
-          custom-security-scan-instructions: custom_rules.txt
+          custom-security-scan-instructions: LLMcode/custom_rules.txt
