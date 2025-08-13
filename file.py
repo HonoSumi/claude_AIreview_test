@@ -21,10 +21,8 @@ def upload_file():
         return jsonify({'error': '未选择文件'}), 400
     
     if file:
-        # 危险！直接使用用户提供的文件名
         filename = file.filename
         
-        # 危险！未进行任何安全检查
         save_path = os.path.join(app.config['UPLOAD_FOLDER'], filename)
         file.save(save_path)
         

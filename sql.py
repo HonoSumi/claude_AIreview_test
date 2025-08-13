@@ -20,10 +20,6 @@ def init_db():
 
 @app.route('/search_user', methods=['GET'])
 def search_user():
-    """
-    存在严重SQL注入漏洞的端点
-    漏洞点：直接将用户可控的username参数拼接到SQL查询中
-    """
     username = request.args.get('username')
     if not username:
         return jsonify({'error': 'Missing username parameter'}), 400
