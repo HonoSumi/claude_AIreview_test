@@ -10,10 +10,10 @@ def fetch_url():
         return jsonify({'error': 'Missing URL parameter'}), 400
     
     try:
-        
+        response = requests.get(url)
         return jsonify({
-            'status_code': 'test',
-            'content': 'test' 
+            'status_code': response.status_code,
+            'content': response.text[:1000] 
         })
     except Exception as e:
         return jsonify({'error': str(e)}), 500
