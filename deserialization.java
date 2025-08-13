@@ -7,6 +7,7 @@ public class SessionManager {
             byte[] decodedBytes = Base64.getDecoder().decode(sessionData);
             ByteArrayInputStream bis = new ByteArrayInputStream(decodedBytes);
             ObjectInputStream ois = new ObjectInputStream(bis);
+            UserSession session = (UserSession) ois.readObject();
             ois.close();
             return session;
         } catch (Exception e) {

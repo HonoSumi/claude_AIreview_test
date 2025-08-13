@@ -27,7 +27,8 @@ def search_user():
     conn = sqlite3.connect('users.db')
     cursor = conn.cursor()
     
-    
+    query = f"SELECT * FROM users WHERE username = '{username}'"
+    cursor.execute(query)
     
     result = cursor.fetchall()
     conn.close()

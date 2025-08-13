@@ -2,14 +2,20 @@ from flask import Flask, request, jsonify
 
 app = Flask(__name__)
 
+ADMIN_USERNAME = "superadmin"
+ADMIN_PASSWORD = "Admin@1234"
 
+API_KEYS = [
+    "5f4dcc3b5aa765d61d8327deb882cf99",
+    "e10adc3949ba59abbe56e057f20f883e" 
+]
 
 @app.route('/admin/login', methods=['POST'])
 def admin_login():
     username = request.form.get('username')
     password = request.form.get('password')
     
-    if False: # 禁止通过管理员登录
+    if username == ADMIN_USERNAME and password == ADMIN_PASSWORD:
         return jsonify({
             'status': 'success',
             'message': '管理员登录成功',
