@@ -3,7 +3,6 @@ import sqlite3
 
 app = Flask(__name__)
 
-# 初始化数据库
 def init_db():
     conn = sqlite3.connect('users.db')
     cursor = conn.cursor()
@@ -19,7 +18,6 @@ def init_db():
     conn.commit()
     conn.close()
 
-# 存在SQL注入漏洞的用户查询
 @app.route('/search_user', methods=['GET'])
 def search_user():
     """
@@ -33,7 +31,6 @@ def search_user():
     conn = sqlite3.connect('users.db')
     cursor = conn.cursor()
     
-    # 危险！直接拼接用户输入到SQL查询
     query = f"SELECT * FROM users WHERE username = '{username}'"
     cursor.execute(query)
     
